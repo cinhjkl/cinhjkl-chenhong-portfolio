@@ -1182,13 +1182,17 @@
   /* 微信内置浏览器：微信会给页面里的 video 注入「资源加载太慢/一键流畅播放」
      浮层，而且那个浮层关不掉。所以微信里干脆不放 video，交给系统播放器。 */
   var isWX = /MicroMessenger/i.test(navigator.userAgent);
-  if (isWX && lbVideo && lbVideo.parentNode) {
+  /* 手机上也统一走系统播放器：部分安卓浏览器/自带浏览器关闭内嵌播放器后
+     会留下一层残影，直接用系统播放器最稳。 */
+  var isTouchPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  var useNativePlayer = isWX || isTouchPhone;
+  if (useNativePlayer && lbVideo && lbVideo.parentNode) {
     lbVideo.parentNode.removeChild(lbVideo);
     lbVideo = null;
   }
-  if (isWX) {
+  if (useNativePlayer) {
     var tip = document.createElement('p');
-    tip.textContent = '微信里点开会在系统播放器里播放，按左上角返回即可关闭。';
+    tip.textContent = '点开会在系统播放器里播放，按返回键或左上角即可关闭。';
     tip.style.cssText = 'margin:14px 0 0;font-size:12.5px;line-height:1.8;color:#8d8678;letter-spacing:.02em;';
     var anchor = document.querySelector('.card-video');
     if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(tip, anchor.nextSibling); }
@@ -1196,7 +1200,7 @@
 
   function openLb() {
     if (!lb) { return; }
-    if (isWX) {
+    if (useNativePlayer) {
       window.location.href = 'assets/film.mp4';
       return;
     }
