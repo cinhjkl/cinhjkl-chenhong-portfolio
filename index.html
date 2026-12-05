@@ -471,6 +471,12 @@
   .sample .v{margin:0;font-size:12.5px;line-height:1.8;color:var(--paper-dim);}
   .sample .foot{display:block;margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:11px;line-height:1.8;color:var(--paper-mute);}
 
+  .tool-shot{margin-top:clamp(30px,5vw,48px);position:relative;overflow:hidden;border:1px solid var(--line-soft);border-radius:4px;background:#0a0a0d;}
+  .tool-shot img{width:100%;display:block;}
+  .tool-shot figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:baseline;gap:10px;padding:16px 20px;background:linear-gradient(to top,rgba(4,4,6,.86),transparent 62%);}
+  .tool-shot figcaption i{font-style:normal;font-size:9.5px;letter-spacing:.22em;color:var(--gold);}
+  .tool-shot figcaption b{font-family:var(--serif);font-weight:600;font-size:15px;color:var(--paper);letter-spacing:.04em;}
+
   /* ================= 关于 ================= */
   .about{background:var(--ink-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);}
   .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,80px);align-items:center;}
@@ -1023,6 +1029,11 @@
           <span class="foot">一条提示词写全这些，生成出来的镜头才敢直接剪进片子里。</span>
         </aside>
       </div>
+
+      <figure class="tool-shot reveal">
+        <img loading="lazy" decoding="async" src="assets/ai-canvas.jpg" alt="AI 画布工作流：角色、分镜、场景参考图在同一画布上串联成线">
+        <figcaption><i>工具</i><b>会使用常见的 AI 画布</b></figcaption>
+      </figure>
     </div>
   </section>
 
